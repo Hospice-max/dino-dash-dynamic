@@ -138,7 +138,12 @@ export function update(s: GameState, biome: Biome) {
   const dw = s.ducking ? DINO_W + 10 : DINO_W;
   const dyTop = dy - dh;
   for (const o of s.obstacles) {
-    if (dx + dw - 6 > o.x + 4 && dx + 6 < o.x + o.w - 4 && dyTop + 6 < o.y + o.h - 4 && dy - 4 > o.y + 4) {
+    if (
+      dx + dw - 6 > o.x + 4 &&
+      dx + 6 < o.x + o.w - 4 &&
+      dyTop + 6 < o.y + o.h - 4 &&
+      dy - 4 > o.y + 4
+    ) {
       s.over = true;
       s.running = false;
       if (s.score > s.best) s.best = s.score;

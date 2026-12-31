@@ -1,5 +1,14 @@
 import { Biome } from "./biomes";
-import { GAME_HEIGHT, GAME_WIDTH, GROUND_Y, DINO_X, DINO_W, DINO_H, DINO_DUCK_H, GameState } from "./engine";
+import {
+  GAME_HEIGHT,
+  GAME_WIDTH,
+  GROUND_Y,
+  DINO_X,
+  DINO_W,
+  DINO_H,
+  DINO_DUCK_H,
+  GameState,
+} from "./engine";
 
 export function render(ctx: CanvasRenderingContext2D, s: GameState, b: Biome) {
   // sky
@@ -70,7 +79,7 @@ function drawAmbient(ctx: CanvasRenderingContext2D, s: GameState, b: Biome) {
       ctx.arc(GAME_WIDTH - 72, 50, 18, 0, Math.PI * 2);
       ctx.fill();
       break;
-    case "space":
+    case "space": {
       ctx.fillStyle = "#ffffff";
       for (let i = 0; i < 100; i++) {
         const x = (i * 91 + s.bgOffset * 0.1) % GAME_WIDTH;
@@ -95,11 +104,12 @@ function drawAmbient(ctx: CanvasRenderingContext2D, s: GameState, b: Biome) {
       ctx.arc(GAME_WIDTH - 98, 62, 8, 0, Math.PI * 2);
       ctx.fill();
       break;
+    }
     case "bubbles":
       ctx.fillStyle = "rgba(255,255,255,0.5)";
       for (let i = 0; i < 25; i++) {
         const x = (i * 71 + s.time * 0.5) % GAME_WIDTH;
-        const y = (GROUND_Y - ((i * 53 + s.time * 1.5) % GROUND_Y));
+        const y = GROUND_Y - ((i * 53 + s.time * 1.5) % GROUND_Y);
         ctx.beginPath();
         ctx.arc(x, y, 2 + (i % 3), 0, Math.PI * 2);
         ctx.fill();
@@ -113,7 +123,7 @@ function drawAmbient(ctx: CanvasRenderingContext2D, s: GameState, b: Biome) {
       for (let i = 0; i < 30; i++) {
         const x = (i * 89 + s.time * 0.8) % GAME_WIDTH;
         const y = GROUND_Y - ((i * 41 + s.time * 2.5) % GROUND_Y);
-        ctx.globalAlpha = 0.4 + ((i % 5) * 0.1);
+        ctx.globalAlpha = 0.4 + (i % 5) * 0.1;
         ctx.fillRect(x, y, 2, 2);
       }
       ctx.globalAlpha = 1;
@@ -171,7 +181,7 @@ function drawBackground(ctx: CanvasRenderingContext2D, s: GameState, b: Biome) {
   // far layer
   ctx.fillStyle = b.bgFar;
   for (let i = 0; i < 6; i++) {
-    const x = (i * 220 - (s.bgOffset % 220)) - 50;
+    const x = i * 220 - (s.bgOffset % 220) - 50;
     ctx.beginPath();
     ctx.moveTo(x, GROUND_Y);
     ctx.lineTo(x + 110, GROUND_Y - 80);
@@ -182,7 +192,7 @@ function drawBackground(ctx: CanvasRenderingContext2D, s: GameState, b: Biome) {
   // near layer
   ctx.fillStyle = b.bgNear;
   for (let i = 0; i < 8; i++) {
-    const x = (i * 160 - (s.bgOffset2 % 160)) - 40;
+    const x = i * 160 - (s.bgOffset2 % 160) - 40;
     ctx.beginPath();
     ctx.moveTo(x, GROUND_Y);
     ctx.lineTo(x + 80, GROUND_Y - 45);
@@ -220,7 +230,14 @@ function drawObstacles(ctx: CanvasRenderingContext2D, s: GameState, b: Biome) {
   }
 }
 
-function drawGroundObstacle(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, b: Biome) {
+function drawGroundObstacle(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  b: Biome,
+) {
   ctx.fillStyle = b.obstacle;
   switch (b.obstacleType) {
     case "cactus": {
@@ -349,7 +366,15 @@ function drawGroundObstacle(ctx: CanvasRenderingContext2D, x: number, y: number,
   }
 }
 
-function drawBird(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, frame: number, b: Biome) {
+function drawBird(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  frame: number,
+  b: Biome,
+) {
   ctx.fillStyle = b.bird;
   // body
   ctx.fillRect(x + 8, y + 8, w - 16, 8);
@@ -411,7 +436,11 @@ function drawHUD(ctx: CanvasRenderingContext2D, s: GameState, b: Biome) {
   ctx.fillStyle = b.groundLine;
   ctx.font = "bold 16px monospace";
   ctx.textAlign = "right";
-  ctx.fillText(`HI ${String(Math.floor(s.best)).padStart(5, "0")}  ${String(Math.floor(s.score)).padStart(5, "0")}`, GAME_WIDTH - 16, 28);
+  ctx.fillText(
+    `HI ${String(Math.floor(s.best)).padStart(5, "0")}  ${String(Math.floor(s.score)).padStart(5, "0")}`,
+    GAME_WIDTH - 16,
+    28,
+  );
   ctx.textAlign = "left";
   ctx.fillText(`Niveau ${s.level + 1} — ${b.name}`, 16, 28);
 }

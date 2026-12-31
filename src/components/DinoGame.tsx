@@ -13,7 +13,10 @@ export default function DinoGame() {
   const [, setTick] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
-  const [boxSize, setBoxSize] = useState<{ w: number; h: number }>({ w: GAME_WIDTH, h: GAME_HEIGHT });
+  const [boxSize, setBoxSize] = useState<{ w: number; h: number }>({
+    w: GAME_WIDTH,
+    h: GAME_HEIGHT,
+  });
 
   // Responsive sizing: fit canvas into available viewport while preserving aspect ratio.
   useEffect(() => {
